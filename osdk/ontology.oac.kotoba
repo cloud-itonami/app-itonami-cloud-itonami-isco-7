@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.isco7crafttrades.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7")
+  (:iri-base "https://itonami.cloud/ns/isco7-craft-trades#")
+
+  (class :isco7-craft-trades/CraftTrade
+    (:extends [:kotoba/Resource])
+    (:implements [:isco7-craft-trades/DomainGovernedArtifact])
+    (:primary-key :isco7-craft-trades/entityId)
+    (:required [:isco7-craft-trades/entityId :isco7-craft-trades/iscoCode :isco7-craft-trades/tradeName :isco7-craft-trades/tradeNameJa :isco7-craft-trades/majorGroup :isco7-craft-trades/subGroup :isco7-craft-trades/active])
+    (:invariant "Work, inspection, and correction history is append-only and never deleted; no action may remove or overwrite existing records.")
+    (:meaning "governance-invariant"))
+
+  (class :isco7-craft-trades/WorkOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:isco7-craft-trades/DomainGovernedArtifact])
+    (:primary-key :isco7-craft-trades/entityId)
+    (:required [:isco7-craft-trades/entityId :isco7-craft-trades/orderNumber :isco7-craft-trades/description :isco7-craft-trades/status :isco7-craft-trades/hazardLevel :isco7-craft-trades/humanAdjudicated :isco7-craft-trades/completedAt])
+    (:invariant "Dangerous-work decisions are made exclusively by humans; robots and automation assist only and never instruct dangerous work.")
+    (:meaning "safety-invariant"))
+
+  (class :isco7-craft-trades/TradesPerson
+    (:extends [:kotoba/Resource])
+    (:implements [:isco7-craft-trades/DomainGovernedArtifact])
+    (:primary-key :isco7-craft-trades/entityId)
+    (:required [:isco7-craft-trades/entityId :isco7-craft-trades/displayName :isco7-craft-trades/qualificationState :isco7-craft-trades/yearsOfExperience :isco7-craft-trades/primaryTradeCode :isco7-craft-trades/safetyCertified :isco7-craft-trades/registeredAt])
+    (:invariant "Qualification is never asserted as 'qualified'; it is one of exactly four states: unverified, applying, valid, or not-required.")
+    (:meaning "qualification-invariant"))
+
+  (class :isco7-craft-trades/InspectionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:isco7-craft-trades/DomainGovernedArtifact])
+    (:primary-key :isco7-craft-trades/entityId)
+    (:required [:isco7-craft-trades/entityId :isco7-craft-trades/inspectionType :isco7-craft-trades/result :isco7-craft-trades/findings :isco7-craft-trades/severityScore :isco7-craft-trades/inspectedAt :isco7-craft-trades/appendOnly])
+    (:invariant "Scope is strictly limited to ISCO-08 major group 7, subgroups 71–75 (construction, metal machinery, crafts printing, electrical/electronic,")
+    (:meaning "taxonomy-invariant"))
+
+  (class :isco7-craft-trades/SafetyProtocol
+    (:extends [:kotoba/Resource])
+    (:implements [:isco7-craft-trades/DomainGovernedArtifact])
+    (:primary-key :isco7-craft-trades/entityId)
+    (:required [:isco7-craft-trades/entityId :isco7-craft-trades/protocolName :isco7-craft-trades/applicableTrades :isco7-craft-trades/humanApprovalRequired :isco7-craft-trades/automationAssistAllowed :isco7-craft-trades/riskThreshold :isco7-craft-trades/effectiveFrom])
+    (:invariant "All sample data in this ontology is synthetic only; licensing properties (licenses, qualifications) are held pack-side and never stored in t")
+    (:meaning "data-provenance-invariant"))
+
+  (class :isco7-craft-trades/QualificationAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:isco7-craft-trades/DomainGovernedArtifact])
+    (:primary-key :isco7-craft-trades/entityId)
+    (:required [:isco7-craft-trades/entityId :isco7-craft-trades/assessmentType :isco7-craft-trades/previousState :isco7-craft-trades/newState :isco7-craft-trades/evidenceScore :isco7-craft-trades/assessedAt :isco7-craft-trades/neverAssertedQualified])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An assessment record evaluating a trades person's qualification state against craft-trade requirements."))
+
+  (relation :isco7-craft-trades/tradeOrderAssignment
+    (:from :isco7-craft-trades/CraftTrade)
+    (:to :isco7-craft-trades/WorkOrder)
+    (:foreign-key :isco7-craft-trades/entityId))
+
+  (relation :isco7-craft-trades/personWorkOrder
+    (:from :isco7-craft-trades/TradesPerson)
+    (:to :isco7-craft-trades/WorkOrder)
+    (:foreign-key :isco7-craft-trades/entityId))
+
+  (relation :isco7-craft-trades/orderInspection
+    (:from :isco7-craft-trades/WorkOrder)
+    (:to :isco7-craft-trades/InspectionRecord)
+    (:foreign-key :isco7-craft-trades/entityId))
+
+  (relation :isco7-craft-trades/tradeSafetyProtocol
+    (:from :isco7-craft-trades/CraftTrade)
+    (:to :isco7-craft-trades/SafetyProtocol)
+    (:foreign-key :isco7-craft-trades/entityId))
+
+  (relation :isco7-craft-trades/personQualification
+    (:from :isco7-craft-trades/TradesPerson)
+    (:to :isco7-craft-trades/QualificationAssessment)
+    (:foreign-key :isco7-craft-trades/entityId))
+
+  (action :isco7-craft-trades/create-work-order
+    (:target :isco7-craft-trades/WorkOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new append-only work order for a craft-trade job, enforcing human-adjudication flag and hazard-level classification."))
+
+  (action :isco7-craft-trades/record-inspection
+    (:target :isco7-craft-trades/InspectionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new inspection record to a work order, capturing quality, safety, or compliance findings with severity scoring."))
+
+  (action :isco7-craft-trades/update-qualification-state
+    (:target :isco7-craft-trades/TradesPerson)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a trades person's qualification state among unverified, applying, valid, or not-required — never asserting blanket 'qualified'."))
+
+  (action :isco7-craft-trades/adjudicate-safety-protocol
+    (:target :isco7-craft-trades/SafetyProtocol)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a human adjudication decision for a safety protocol, confirming that dangerous-work decisions are made by humans and automation assists only."))
+
+  (action :isco7-craft-trades/register-craft-trade
+    (:target :isco7-craft-trades/CraftTrade)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new craft-trade occupation within ISCO-08 major group 7 (subgroups 71–75) into the taxonomy."))
+
+  (action :isco7-craft-trades/conduct-qualification-assessment
+    (:target :isco7-craft-trades/QualificationAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a qualification assessment for a trades person, evaluating evidence and transitioning between the four permitted states."))
+
+)
