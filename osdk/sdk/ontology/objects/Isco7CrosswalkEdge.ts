@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorkOrder } from './WorkOrder.js';
-import type { SafetyProtocol } from './SafetyProtocol.js';
+import type { Isco7ConceptNode } from './Isco7ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CraftTrade {
+export namespace Isco7CrosswalkEdge {
   export type PropertyKeys =
-    | 'active'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iscoCode'
-    | 'majorGroup'
-    | 'subGroup'
-    | 'tradeName'
-    | 'tradeNameJa'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly safetyProtocols: SafetyProtocol.ObjectSet;
-    readonly workOrders: WorkOrder.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Active'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly active: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,15 +58,15 @@ export namespace CraftTrade {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +82,33 @@ export namespace CraftTrade {
     /**
      *   property status: active
      *
-     *   display name: 'IscoCode'
+     *   display name: 'MappingRelation'
      */
-    readonly iscoCode: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MajorGroup'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly majorGroup: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubGroup'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly subGroup: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TradeName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly tradeName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TradeNameJa'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly tradeNameJa: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace CraftTrade {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CraftTrade, CraftTrade.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7CrosswalkEdge, Isco7CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CraftTrade.Props = keyof CraftTrade.Props,
-  > = $Osdk.Instance<CraftTrade, OPTIONS, K>;
+    K extends keyof Isco7CrosswalkEdge.Props = keyof Isco7CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CraftTrade.Props = keyof CraftTrade.Props,
+    K extends keyof Isco7CrosswalkEdge.Props = keyof Isco7CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CraftTrade extends $ObjectTypeDefinition {
+export interface Isco7CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CraftTrade';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CraftTrade.ObjectSet;
-    props: CraftTrade.Props;
-    linksType: CraftTrade.Links;
-    strictProps: CraftTrade.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CraftTrade';
-    description: 'A craft-trade occupation within ISCO-08 major group 7 (subgroups 71–75), representing a specific trade such as carpentry, metal machining, or garment production.';
-    displayName: 'Craft Trade';
+    objectSet: Isco7CrosswalkEdge.ObjectSet;
+    props: Isco7CrosswalkEdge.Props;
+    linksType: Isco7CrosswalkEdge.Links;
+    strictProps: Isco7CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7 concepts to external registries.';
+    displayName: 'ISCO-7 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,30 @@ export interface CraftTrade extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      safetyProtocols: $ObjectMetadata.Link<SafetyProtocol, true>;
-      workOrders: $ObjectMetadata.Link<WorkOrder, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco7ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Active'
+       *   display name: 'CanonicalTargetId'
        */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +193,15 @@ export interface CraftTrade extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +217,33 @@ export interface CraftTrade extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IscoCode'
+       *   display name: 'MappingRelation'
        */
-      iscoCode: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MajorGroup'
+       *   display name: 'OntologyVerificationState'
        */
-      majorGroup: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubGroup'
+       *   display name: 'RepositoryAnchorId'
        */
-      subGroup: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TradeName'
+       *   display name: 'TargetConceptCode'
        */
-      tradeName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TradeNameJa'
+       *   display name: 'TargetSchemeCode'
        */
-      tradeNameJa: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface CraftTrade extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CraftTrade';
+    rid: 'ri.Isco7CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CraftTrade = {
+export const Isco7CrosswalkEdge = {
   type: 'object',
-  apiName: 'CraftTrade',
+  apiName: 'Isco7CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CraftTrade',
+    rid: 'ri.Isco7CrosswalkEdge',
   },
-} satisfies CraftTrade & { internalDoNotUseMetadata: { rid: string } } as CraftTrade;
+} satisfies Isco7CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7CrosswalkEdge;

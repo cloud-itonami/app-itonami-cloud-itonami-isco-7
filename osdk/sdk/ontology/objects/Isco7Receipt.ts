@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorkOrder } from './WorkOrder.js';
-import type { QualificationAssessment } from './QualificationAssessment.js';
+import type { Isco7SchemeEntry } from './Isco7SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TradesPerson {
+export namespace Isco7Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'displayName'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'primaryTradeCode'
-    | 'qualificationState'
-    | 'registeredAt'
-    | 'safetyCertified'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'yearsOfExperience';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assignedWorkOrders: WorkOrder.ObjectSet;
-    readonly qualificationAssessments: QualificationAssessment.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,21 +52,9 @@ export namespace TradesPerson {
     /**
      *   property status: active
      *
-     *   display name: 'DisplayName'
-     */
-    readonly displayName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,27 +70,39 @@ export namespace TradesPerson {
     /**
      *   property status: active
      *
-     *   display name: 'PrimaryTradeCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly primaryTradeCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QualificationState'
+     *   display name: 'ReceiptId'
      */
-    readonly qualificationState: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SafetyCertified'
+     *   display name: 'RootCid'
      */
-    readonly safetyCertified: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,41 +118,41 @@ export namespace TradesPerson {
     /**
      *   property status: active
      *
-     *   display name: 'YearsOfExperience'
+     *   display name: 'VerifiedAt'
      */
-    readonly yearsOfExperience: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TradesPerson, TradesPerson.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7Receipt, Isco7Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TradesPerson.Props = keyof TradesPerson.Props,
-  > = $Osdk.Instance<TradesPerson, OPTIONS, K>;
+    K extends keyof Isco7Receipt.Props = keyof Isco7Receipt.Props,
+  > = $Osdk.Instance<Isco7Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TradesPerson.Props = keyof TradesPerson.Props,
+    K extends keyof Isco7Receipt.Props = keyof Isco7Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TradesPerson extends $ObjectTypeDefinition {
+export interface Isco7Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TradesPerson';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TradesPerson.ObjectSet;
-    props: TradesPerson.Props;
-    linksType: TradesPerson.Links;
-    strictProps: TradesPerson.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TradesPerson';
-    description: 'An individual worker or tradesperson associated with craft-trade occupations, carrying qualification state and assignment history.';
-    displayName: 'Trades Person';
+    objectSet: Isco7Receipt.ObjectSet;
+    props: Isco7Receipt.Props;
+    linksType: Isco7Receipt.Links;
+    strictProps: Isco7Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7.';
+    displayName: 'ISCO-7 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface TradesPerson extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedWorkOrders: $ObjectMetadata.Link<WorkOrder, true>;
-      qualificationAssessments: $ObjectMetadata.Link<QualificationAssessment, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco7SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +187,9 @@ export interface TradesPerson extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DisplayName'
-       */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,27 +205,39 @@ export interface TradesPerson extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PrimaryTradeCode'
+       *   display name: 'OntologyVerificationState'
        */
-      primaryTradeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QualificationState'
+       *   display name: 'ReceiptId'
        */
-      qualificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SafetyCertified'
+       *   display name: 'RootCid'
        */
-      safetyCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,25 +253,25 @@ export interface TradesPerson extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'YearsOfExperience'
+       *   display name: 'VerifiedAt'
        */
-      yearsOfExperience: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TradesPerson';
+    rid: 'ri.Isco7Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TradesPerson = {
+export const Isco7Receipt = {
   type: 'object',
-  apiName: 'TradesPerson',
+  apiName: 'Isco7Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TradesPerson',
+    rid: 'ri.Isco7Receipt',
   },
-} satisfies TradesPerson & { internalDoNotUseMetadata: { rid: string } } as TradesPerson;
+} satisfies Isco7Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7Receipt;
